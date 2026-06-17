@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a8a4a" />
+  <meta name="description" content="Learn practical, travel-ready Italian with audio. Phrasebook, flashcards, quizzes, and a pronunciation guide for your trip to Italy." />
+  <title>Italiano per Viaggiare — Learn Travel Italian</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='33.3' height='100' x='0' fill='%231a8a4a'/><rect width='33.3' height='100' x='33.3' fill='%23ffffff'/><rect width='33.4' height='100' x='66.6' fill='%23d62b34'/></svg>" />
+  <style>
+/* ===================================================================
+   Italiano per Viaggiare — styles
+   Warm, Italian-inspired, mobile-first. No frameworks.
+   =================================================================== */
+
+:root {
+  --bg: #fbf7f0;
+  --bg-soft: #f3ece0;
+  --card: #ffffff;
+  --ink: #2b2620;
+  --ink-soft: #6f675c;
+  --line: #e7ddcd;
+
+  --green: #1a8a4a;
+  --green-dark: #136638;
+  --green-soft: #e6f4ec;
+  --red: #d62b34;
+  --red-soft: #fbe7e8;
+  --gold: #e0a13c;
+
+  --shadow: 0 4px 16px rgba(60, 45, 20, 0.08);
+  --shadow-lg: 0 10px 30px rgba(60, 45, 20, 0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --maxw: 760px;
+
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 50% -200px, #fff6e6 0%, transparent 60%),
+    var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding-bottom: 84px; /* room for bottom nav on mobile */
+}
+
+h1, h2, h3 { line-height: 1.2; }
+
+button { font-family: inherit; cursor: pointer; }
+
+em { font-style: normal; font-weight: 700; color: var(--green-dark); }
+
+/* ---------- Header ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(251, 247, 240, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.app-header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.brand-tri {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--green) 0 33%, #fff 33% 66%, var(--red) 66% 100%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+  flex: none;
+}
+.brand small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .72rem; }
+
+/* Top nav (hidden on small screens; bottom bar used instead) */
+.top-nav { margin-left: auto; display: flex; gap: 4px; }
+.top-nav .nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; color: var(--ink-soft);
+  padding: 8px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600;
+  transition: background .15s, color .15s;
+}
+.top-nav .nav-btn .nav-icon { font-size: 1rem; }
+.top-nav .nav-btn:hover { background: var(--bg-soft); color: var(--ink); }
+.top-nav .nav-btn.active { background: var(--green); color: #fff; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+
+.view-title { font-size: 1.5rem; margin: 6px 0 4px; }
+.view-intro { color: var(--ink-soft); margin: 0 0 18px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: 14px 8px 4px; }
+.hero-flag { font-size: 3rem; line-height: 1; }
+.hero-title {
+  font-size: 2rem; margin: 6px 0 4px;
+  background: linear-gradient(90deg, var(--green-dark), var(--red));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { color: var(--ink-soft); max-width: 46ch; margin: 0 auto; }
+.inline-speak { filter: grayscale(.2); }
+
+/* ---------- Progress card ---------- */
+.progress-card { margin-top: 18px; }
+.progress-head { display: flex; align-items: baseline; justify-content: space-between; }
+.progress-head h2 { font-size: 1.1rem; margin: 0; }
+.progress-pct { font-weight: 800; color: var(--green-dark); font-size: 1.1rem; }
+.bar {
+  height: 12px; background: var(--bg-soft); border-radius: 999px;
+  overflow: hidden; margin: 12px 0 16px;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), #3bbf6f);
+  border-radius: 999px; transition: width .5s ease;
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat {
+  text-align: center; background: var(--bg-soft);
+  border-radius: var(--radius-sm); padding: 12px 6px;
+}
+.stat-icon { font-size: 1.2rem; }
+.stat-value { font-weight: 800; font-size: 1.15rem; margin-top: 2px; }
+.stat-label { font-size: .72rem; color: var(--ink-soft); }
+
+/* ---------- Phrase of the day ---------- */
+.potd {
+  margin-top: 18px; text-align: center;
+  background: linear-gradient(160deg, #fff, var(--green-soft));
+}
+.potd-tag {
+  display: inline-block; font-size: .75rem; font-weight: 700;
+  color: var(--green-dark); background: #fff; border: 1px solid var(--line);
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+.potd-it { font-size: 1.7rem; font-weight: 800; color: var(--ink); }
+.potd-phon { color: var(--green-dark); font-style: italic; margin-top: 2px; }
+.potd-en { color: var(--ink-soft); margin-top: 6px; }
+.potd-actions {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 14px; flex-wrap: wrap;
+}
+.potd-cat { font-size: .78rem; color: var(--ink-soft); }
+
+/* ---------- Tiles ---------- */
+.tiles {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;
+}
+.tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  text-align: left; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--green); }
+.tile-icon { font-size: 1.6rem; }
+.tile-title { font-weight: 800; font-size: 1.05rem; }
+.tile-text { font-size: .82rem; color: var(--ink-soft); }
+
+/* ---------- Tip / callout ---------- */
+.tip {
+  margin-top: 18px; background: var(--green-soft); border: 1px solid #c9e7d5;
+  border-radius: var(--radius); padding: 14px 16px; font-size: .92rem; color: #285c3d;
+}
+
+/* ---------- Speak button ---------- */
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--green); background: #fff; color: var(--green-dark);
+  border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: .85rem;
+  transition: background .12s, transform .12s;
+}
+.speak-btn:hover { background: var(--green-soft); }
+.speak-btn:active { transform: scale(.96); }
+.speak-btn.playing { background: var(--green); color: #fff; }
+.speak-btn .speak-label:empty { display: none; }
+.speak-icon { font-size: 1rem; }
+
+/* ---------- Search & chips ---------- */
+.search-wrap { margin-bottom: 12px; }
+.search {
+  width: 100%; padding: 12px 14px; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.search:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+.chip {
+  flex: none; border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  padding: 7px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600;
+  white-space: nowrap; transition: all .12s;
+}
+.chip:hover { border-color: var(--green); color: var(--ink); }
+.chip.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ---------- Phrase list ---------- */
+.group-head {
+  font-size: .95rem; color: var(--ink-soft); margin: 22px 0 8px;
+  text-transform: uppercase; letter-spacing: .04em; font-weight: 700;
+}
+.phrase {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px; margin-bottom: 8px; transition: border-color .15s, background .15s;
+}
+.phrase.learned { background: var(--green-soft); border-color: #bfe3cd; }
+.phrase-main { flex: 1; min-width: 0; }
+.phrase-it { font-weight: 700; font-size: 1.08rem; }
+.phrase-phon { color: var(--green-dark); font-style: italic; font-size: .85rem; }
+.phrase-en { color: var(--ink-soft); font-size: .9rem; }
+.phrase-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; flex: none; }
+
+.learn-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  border-radius: 999px; padding: 6px 10px; font-size: .78rem; font-weight: 700;
+  white-space: nowrap; transition: all .12s;
+}
+.learn-btn:hover { border-color: var(--green); color: var(--green-dark); }
+.learn-btn.on { background: var(--green); border-color: var(--green); color: #fff; }
+
+.empty { text-align: center; color: var(--ink-soft); padding: 40px 0; }
+
+/* ---------- Flashcards ---------- */
+.flash-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.select-label { font-weight: 700; color: var(--ink-soft); font-size: .9rem; }
+.select {
+  flex: 1; padding: 10px 12px; font-size: .95rem; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: #fff; color: var(--ink);
+}
+.flash-stage { display: flex; flex-direction: column; align-items: center; }
+.flash-progress { color: var(--ink-soft); font-size: .85rem; margin-bottom: 10px; font-weight: 600; }
+
+.flashcard {
+  width: 100%; max-width: 460px; height: 280px; perspective: 1200px;
+  background: transparent; border: 0; padding: 0;
+}
+.flash-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d;
+}
+.flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 24px; text-align: center;
+}
+.flash-front { background: linear-gradient(160deg, #fff, #fbf3e4); }
+.flash-back { background: linear-gradient(160deg, #fff, var(--green-soft)); transform: rotateY(180deg); }
+.flash-cat { position: absolute; top: 14px; font-size: .78rem; color: var(--ink-soft); }
+.flash-it { font-size: 2rem; font-weight: 800; }
+.flash-en { font-size: 1.6rem; font-weight: 800; }
+.flash-phon { color: var(--green-dark); font-style: italic; }
+.flash-hint { position: absolute; bottom: 14px; font-size: .76rem; color: var(--ink-soft); }
+
+.flash-buttons { display: flex; gap: 12px; margin-top: 18px; width: 100%; max-width: 460px; }
+.flash-buttons .btn { flex: 1; }
+
+.flash-done { text-align: center; max-width: 460px; }
+.flash-done-icon { font-size: 3rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: .95rem;
+  transition: transform .1s, background .12s, box-shadow .12s;
+}
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; box-shadow: var(--shadow); }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.ghost { background: #fff; color: var(--ink-soft); }
+.btn.ghost:hover { border-color: var(--green); color: var(--green-dark); }
+.btn.big { font-size: 1.05rem; padding: 14px 26px; }
+
+/* ---------- Quiz ---------- */
+.quiz-intro, .quiz-result { text-align: center; }
+.quiz-intro .btn { margin-top: 12px; }
+.quiz-best { font-weight: 700; color: var(--gold); }
+
+.quiz-topbar { display: flex; justify-content: space-between; font-size: .85rem; color: var(--ink-soft); font-weight: 700; margin-bottom: 8px; }
+.quiz-bar { margin-bottom: 18px; }
+
+.quiz-card { text-align: center; }
+.quiz-direction { color: var(--ink-soft); font-size: .9rem; font-weight: 600; }
+.quiz-prompt {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 1.7rem; font-weight: 800; margin: 10px 0 20px; flex-wrap: wrap;
+}
+
+.quiz-options { display: grid; gap: 10px; }
+.quiz-option {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--radius-sm); padding: 14px 16px; font-size: 1rem; font-weight: 600;
+  text-align: left; transition: border-color .12s, background .12s, transform .1s;
+}
+.quiz-option:hover:not(.locked) { border-color: var(--green); background: var(--green-soft); }
+.quiz-option:active:not(.locked) { transform: scale(.99); }
+.quiz-option.locked { cursor: default; }
+.quiz-option.correct { background: var(--green); border-color: var(--green); color: #fff; }
+.quiz-option.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+.quiz-next { display: none; margin: 18px auto 0; }
+.quiz-next.show { display: block; }
+
+.quiz-result-actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+
+/* Score ring (conic gradient) */
+.quiz-score-ring {
+  --pct: 0;
+  width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 8px;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(closest-side, #fff 78%, transparent 79% 100%),
+    conic-gradient(var(--green) calc(var(--pct) * 1%), var(--bg-soft) 0);
+}
+.quiz-score-num { font-size: 1.8rem; font-weight: 800; color: var(--green-dark); }
+
+/* ---------- Pronunciation rules ---------- */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rule { padding: 16px; }
+.rule-title { font-size: 1rem; margin: 0 0 6px; color: var(--green-dark); }
+.rule-text { margin: 0 0 10px; font-size: .9rem; color: var(--ink); }
+.rule-example {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bg-soft); border-radius: var(--radius-sm); padding: 8px 10px;
+}
+.rule-eg-text { font-size: .85rem; color: var(--ink-soft); font-style: italic; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px;
+  font-size: .88rem; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s; z-index: 50; max-width: 90vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  display: flex; justify-content: space-around;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); padding: 6px 4px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0));
+}
+.bottom-nav .nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 0; background: transparent; color: var(--ink-soft);
+  padding: 6px 8px; border-radius: 12px; flex: 1; transition: color .12s;
+}
+.bottom-nav .nav-icon { font-size: 1.25rem; }
+.bottom-nav .nav-label { font-size: .68rem; font-weight: 600; }
+.bottom-nav .nav-btn.active { color: var(--green-dark); }
+.bottom-nav .nav-btn.active .nav-icon { transform: translateY(-1px); }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 720px) {
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+}
+@media (max-width: 719px) {
+  .top-nav { display: none; }
+  .brand small { display: none; }
+}
+@media (max-width: 420px) {
+  .tiles { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: 1fr; }
+  .hero-title { font-size: 1.7rem; }
+  .flash-it { font-size: 1.7rem; }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .flash-inner { transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-tri" aria-hidden="true"></span>
+        <span>
+          Italiano per Viaggiare
+          <small>Speak Italian on your trip</small>
+        </span>
+      </div>
+      <nav class="top-nav" id="top-nav" aria-label="Primary"></nav>
+    </div>
+  </header>
+
+  <main id="view" aria-live="polite">
+    <!-- Views are rendered here by app.js -->
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Primary mobile"></nav>
+
+  <noscript>
+    <p style="text-align:center;padding:2rem;">
+      This app needs JavaScript enabled to run. Please turn it on and reload.
+    </p>
+  </noscript>
+
+  <script>
+/*
+ * data.js — All learning content for the Italiano per Viaggiare app.
+ * Pure data, no dependencies. Loaded before app.js.
+ *
+ * Each phrase: { it: Italian, en: English, phon: phonetic guide }
+ * Phonetics use plain English approximations; CAPITALS mark the stressed syllable.
+ */
+
+const PHRASE_DATA = {
+  categories: [
+    {
+      id: 'essentials',
+      name: 'Essentials & Survival',
+      icon: '🆘',
+      blurb: 'The handful of words that get you through almost anything.',
+      phrases: [
+        { it: 'Sì', en: 'Yes', phon: 'SEE' },
+        { it: 'No', en: 'No', phon: 'NOH' },
+        { it: 'Per favore', en: 'Please', phon: 'pehr fah-VOH-reh' },
+        { it: 'Grazie', en: 'Thank you', phon: 'GRAH-tsyeh' },
+        { it: 'Grazie mille', en: 'Thank you very much', phon: 'GRAH-tsyeh MEEL-leh' },
+        { it: 'Prego', en: "You're welcome / Go ahead", phon: 'PREH-goh' },
+        { it: 'Mi scusi', en: 'Excuse me (formal)', phon: 'mee SKOO-zee' },
+        { it: 'Scusa', en: 'Sorry / Excuse me (informal)', phon: 'SKOO-zah' },
+        { it: 'Mi dispiace', en: "I'm sorry", phon: 'mee dee-SPYAH-cheh' },
+        { it: 'Non capisco', en: "I don't understand", phon: 'nohn kah-PEE-skoh' },
+        { it: 'Parla inglese?', en: 'Do you speak English?', phon: 'PAR-lah een-GLEH-zeh' },
+        { it: 'Non parlo italiano', en: "I don't speak Italian", phon: 'nohn PAR-loh ee-tah-LYAH-noh' },
+        { it: 'Parlo solo un po’ di italiano', en: 'I only speak a little Italian', phon: 'PAR-loh SOH-loh oon poh dee ee-tah-LYAH-noh' },
+        { it: 'Può aiutarmi?', en: 'Can you help me?', phon: 'pwoh ah-yoo-TAR-mee' },
+        { it: 'Può ripetere, per favore?', en: 'Can you repeat that, please?', phon: 'pwoh ree-PEH-teh-reh' },
+        { it: 'Più lentamente, per favore', en: 'More slowly, please', phon: 'pyoo len-tah-MEN-teh' },
+        { it: 'Come si dice...?', en: 'How do you say...?', phon: 'KOH-meh see DEE-cheh' },
+        { it: 'Cosa significa?', en: 'What does it mean?', phon: 'KOH-zah see-NYEE-fee-kah' },
+        { it: 'Va bene', en: "Okay / That's fine", phon: 'vah BEH-neh' },
+        { it: 'Certo', en: 'Sure / Of course', phon: 'CHEHR-toh' },
+        { it: 'Non lo so', en: "I don't know", phon: 'nohn loh SOH' },
+      ],
+    },
+    {
+      id: 'greetings',
+      name: 'Greetings & Politeness',
+      icon: '👋',
+      blurb: 'Italians notice good manners. A warm greeting opens every door.',
+      phrases: [
+        { it: 'Ciao', en: 'Hi / Bye (informal)', phon: 'CHOW' },
+        { it: 'Salve', en: 'Hello (neutral, polite)', phon: 'SAL-veh' },
+        { it: 'Buongiorno', en: 'Good morning / Good day', phon: 'bwon-JOR-noh' },
+        { it: 'Buon pomeriggio', en: 'Good afternoon', phon: 'bwon poh-meh-REE-joh' },
+        { it: 'Buonasera', en: 'Good evening', phon: 'bwoh-nah-SEH-rah' },
+        { it: 'Buonanotte', en: 'Good night', phon: 'bwoh-nah-NOT-teh' },
+        { it: 'Arrivederci', en: 'Goodbye', phon: 'ah-ree-veh-DEHR-chee' },
+        { it: 'A presto', en: 'See you soon', phon: 'ah PREH-stoh' },
+        { it: 'A domani', en: 'See you tomorrow', phon: 'ah doh-MAH-nee' },
+        { it: 'Come sta?', en: 'How are you? (formal)', phon: 'KOH-meh STAH' },
+        { it: 'Come stai?', en: 'How are you? (informal)', phon: 'KOH-meh STY' },
+        { it: 'Bene, grazie', en: 'Well, thank you', phon: 'BEH-neh GRAH-tsyeh' },
+        { it: 'E lei?', en: 'And you? (formal)', phon: 'eh LEH-ee' },
+        { it: 'Piacere', en: 'Nice to meet you', phon: 'pyah-CHEH-reh' },
+        { it: 'Come si chiama?', en: "What's your name? (formal)", phon: 'KOH-meh see KYAH-mah' },
+        { it: 'Mi chiamo...', en: 'My name is...', phon: 'mee KYAH-moh' },
+        { it: 'Di dov’è?', en: 'Where are you from? (formal)', phon: 'dee doh-VEH' },
+        { it: 'Sono di...', en: "I'm from...", phon: 'SOH-noh dee' },
+      ],
+    },
+    {
+      id: 'restaurant',
+      name: 'At the Restaurant & Café',
+      icon: '🍝',
+      blurb: 'Where you’ll spend the best hours of your trip. Order like a local.',
+      phrases: [
+        { it: 'Un tavolo per due, per favore', en: 'A table for two, please', phon: 'oon TAH-voh-loh pehr DOO-eh' },
+        { it: 'Il menù, per favore', en: 'The menu, please', phon: 'eel meh-NOO' },
+        { it: 'Vorrei...', en: 'I would like...', phon: 'vor-REH-ee' },
+        { it: 'Cosa mi consiglia?', en: 'What do you recommend?', phon: 'KOH-zah mee kon-SEE-lyah' },
+        { it: 'Per me, ...', en: 'For me, ...', phon: 'pehr meh' },
+        { it: 'Dell’acqua, per favore', en: 'Some water, please', phon: 'del-LAH-kwah' },
+        { it: 'Acqua naturale', en: 'Still water', phon: 'AH-kwah nah-too-RAH-leh' },
+        { it: 'Acqua frizzante', en: 'Sparkling water', phon: 'AH-kwah free-TSAN-teh' },
+        { it: 'Un caffè, per favore', en: 'An espresso, please', phon: 'oon kah-FEH' },
+        { it: 'Un cappuccino', en: 'A cappuccino', phon: 'oon kap-poo-CHEE-noh' },
+        { it: 'Un bicchiere di vino rosso', en: 'A glass of red wine', phon: 'oon bee-KYEH-reh dee VEE-noh ROS-soh' },
+        { it: 'Vino bianco', en: 'White wine', phon: 'VEE-noh BYAN-koh' },
+        { it: 'Una birra', en: 'A beer', phon: 'OO-nah BEER-rah' },
+        { it: 'Il conto, per favore', en: 'The bill, please', phon: 'eel KON-toh' },
+        { it: 'Posso pagare con la carta?', en: 'Can I pay by card?', phon: 'POS-soh pah-GAH-reh kon lah KAR-tah' },
+        { it: 'È squisito!', en: "It's delicious!", phon: 'eh skwee-ZEE-toh' },
+        { it: 'Sono vegetariano', en: "I'm vegetarian (m.)", phon: 'SOH-noh veh-jeh-tah-RYAH-noh' },
+        { it: 'Sono vegetariana', en: "I'm vegetarian (f.)", phon: 'SOH-noh veh-jeh-tah-RYAH-nah' },
+        { it: 'Senza glutine', en: 'Gluten-free', phon: 'SEN-tsah GLOO-tee-neh' },
+        { it: 'Dov’è il bagno?', en: 'Where is the restroom?', phon: 'doh-VEH eel BAH-nyoh' },
+        { it: 'Buon appetito!', en: 'Enjoy your meal!', phon: 'bwon ap-peh-TEE-toh' },
+      ],
+    },
+    {
+      id: 'directions',
+      name: 'Directions & Transport',
+      icon: '🧭',
+      blurb: 'For trains, buses, and finding that little piazza on the map.',
+      phrases: [
+        { it: 'Dov’è...?', en: 'Where is...?', phon: 'doh-VEH' },
+        { it: 'Come arrivo a...?', en: 'How do I get to...?', phon: 'KOH-meh ar-REE-voh ah' },
+        { it: 'A sinistra', en: 'To the left', phon: 'ah see-NEE-strah' },
+        { it: 'A destra', en: 'To the right', phon: 'ah DEH-strah' },
+        { it: 'Sempre dritto', en: 'Straight ahead', phon: 'SEM-preh DREET-toh' },
+        { it: 'Vicino', en: 'Near', phon: 'vee-CHEE-noh' },
+        { it: 'Lontano', en: 'Far', phon: 'lon-TAH-noh' },
+        { it: 'È lontano da qui?', en: 'Is it far from here?', phon: 'eh lon-TAH-noh dah kwee' },
+        { it: 'La stazione', en: 'The train station', phon: 'lah stah-TSYOH-neh' },
+        { it: 'L’aeroporto', en: 'The airport', phon: 'lah-eh-roh-POR-toh' },
+        { it: 'La fermata dell’autobus', en: 'The bus stop', phon: 'lah fehr-MAH-tah del-LOW-toh-boos' },
+        { it: 'Un biglietto per...', en: 'A ticket to...', phon: 'oon bee-LYET-toh pehr' },
+        { it: 'Andata e ritorno', en: 'Round trip', phon: 'an-DAH-tah eh ree-TOR-noh' },
+        { it: 'A che ora parte?', en: 'What time does it leave?', phon: 'ah keh OH-rah PAR-teh' },
+        { it: 'Quale binario?', en: 'Which platform?', phon: 'KWAH-leh bee-NAH-ryoh' },
+        { it: 'Mi sono perso', en: "I'm lost (m.)", phon: 'mee SOH-noh PEHR-soh' },
+        { it: 'Mi sono persa', en: "I'm lost (f.)", phon: 'mee SOH-noh PEHR-sah' },
+        { it: 'Un taxi, per favore', en: 'A taxi, please', phon: 'oon TAH-ksee' },
+      ],
+    },
+    {
+      id: 'hotel',
+      name: 'Hotel & Accommodation',
+      icon: '🏨',
+      blurb: 'Check in, settle in, and sort out any little problems.',
+      phrases: [
+        { it: 'Ho una prenotazione', en: 'I have a reservation', phon: 'oh OO-nah preh-noh-tah-TSYOH-neh' },
+        { it: 'Avete camere libere?', en: 'Do you have rooms available?', phon: 'ah-VEH-teh KAH-meh-reh LEE-beh-reh' },
+        { it: 'Una camera singola', en: 'A single room', phon: 'OO-nah KAH-meh-rah SEEN-goh-lah' },
+        { it: 'Una camera doppia', en: 'A double room', phon: 'OO-nah KAH-meh-rah DOP-pyah' },
+        { it: 'Per quante notti?', en: 'For how many nights?', phon: 'pehr KWAN-teh NOT-tee' },
+        { it: 'Quanto costa a notte?', en: 'How much per night?', phon: 'KWAN-toh KOS-tah ah NOT-teh' },
+        { it: 'È inclusa la colazione?', en: 'Is breakfast included?', phon: 'eh een-KLOO-zah lah koh-lah-TSYOH-neh' },
+        { it: 'La chiave, per favore', en: 'The key, please', phon: 'lah KYAH-veh' },
+        { it: 'C’è il wifi?', en: 'Is there wifi?', phon: 'cheh eel WEE-fee' },
+        { it: 'A che ora è il check-out?', en: 'What time is check-out?', phon: 'ah keh OH-rah eh eel chek-owt' },
+        { it: 'L’aria condizionata non funziona', en: "The air conditioning isn't working", phon: 'LAH-ryah kon-dee-tsyoh-NAH-tah nohn foon-TSYOH-nah' },
+        { it: 'Può chiamarmi un taxi?', en: 'Can you call me a taxi?', phon: 'pwoh kyah-MAR-mee oon TAH-ksee' },
+      ],
+    },
+    {
+      id: 'shopping',
+      name: 'Shopping & Money',
+      icon: '🛍️',
+      blurb: 'Markets, boutiques, and gelato stands — pay with confidence.',
+      phrases: [
+        { it: 'Quanto costa?', en: 'How much is it?', phon: 'KWAN-toh KOS-tah' },
+        { it: 'È troppo caro', en: "It's too expensive", phon: 'eh TROP-poh KAH-roh' },
+        { it: 'Avete...?', en: 'Do you have...?', phon: 'ah-VEH-teh' },
+        { it: 'Sto solo guardando', en: "I'm just looking", phon: 'stoh SOH-loh gwar-DAN-doh' },
+        { it: 'Lo prendo', en: "I'll take it", phon: 'loh PREN-doh' },
+        { it: 'Vorrei questo', en: "I'd like this one", phon: 'vor-REH-ee KWEH-stoh' },
+        { it: 'Posso provarlo?', en: 'Can I try it on?', phon: 'POS-soh proh-VAR-loh' },
+        { it: 'Accettate carte?', en: 'Do you accept cards?', phon: 'ach-chet-TAH-teh KAR-teh' },
+        { it: 'In contanti', en: 'In cash', phon: 'een kon-TAN-tee' },
+        { it: 'Un sacchetto, per favore', en: 'A bag, please', phon: 'oon sak-KET-toh' },
+        { it: 'A che ora aprite?', en: 'What time do you open?', phon: 'ah keh OH-rah ah-PREE-teh' },
+        { it: 'A che ora chiudete?', en: 'What time do you close?', phon: 'ah keh OH-rah kyoo-DEH-teh' },
+      ],
+    },
+    {
+      id: 'emergencies',
+      name: 'Emergencies & Health',
+      icon: '🚑',
+      blurb: 'Hopefully unused — but priceless if you ever need them.',
+      phrases: [
+        { it: 'Aiuto!', en: 'Help!', phon: 'ah-YOO-toh' },
+        { it: 'È un’emergenza', en: "It's an emergency", phon: 'eh oon-eh-mehr-JEN-tsah' },
+        { it: 'Chiami un medico!', en: 'Call a doctor!', phon: 'KYAH-mee oon MEH-dee-koh' },
+        { it: 'Chiami un’ambulanza!', en: 'Call an ambulance!', phon: 'KYAH-mee oon-am-boo-LAN-tsah' },
+        { it: 'Chiami la polizia!', en: 'Call the police!', phon: 'KYAH-mee lah poh-lee-TSEE-ah' },
+        { it: 'Ho bisogno di aiuto', en: 'I need help', phon: 'oh bee-ZOH-nyoh dee ah-YOO-toh' },
+        { it: 'Mi sento male', en: 'I feel sick', phon: 'mee SEN-toh MAH-leh' },
+        { it: 'Dov’è la farmacia?', en: 'Where is the pharmacy?', phon: 'doh-VEH lah far-mah-CHEE-ah' },
+        { it: 'Dov’è l’ospedale?', en: 'Where is the hospital?', phon: 'doh-VEH los-peh-DAH-leh' },
+        { it: 'Sono allergico a...', en: "I'm allergic to... (m.)", phon: 'SOH-noh al-LEHR-jee-koh ah' },
+        { it: 'Sono allergica a...', en: "I'm allergic to... (f.)", phon: 'SOH-noh al-LEHR-jee-kah ah' },
+        { it: 'Ho perso il passaporto', en: 'I lost my passport', phon: 'oh PEHR-soh eel pas-sah-POR-toh' },
+        { it: 'Mi hanno rubato la borsa', en: 'My bag was stolen', phon: 'mee AN-noh roo-BAH-toh lah BOR-sah' },
+      ],
+    },
+    {
+      id: 'numbers',
+      name: 'Numbers & Time',
+      icon: '🔢',
+      blurb: 'Prices, times, and platforms all come down to these.',
+      phrases: [
+        { it: 'Uno', en: 'One', phon: 'OO-noh' },
+        { it: 'Due', en: 'Two', phon: 'DOO-eh' },
+        { it: 'Tre', en: 'Three', phon: 'TREH' },
+        { it: 'Quattro', en: 'Four', phon: 'KWAT-troh' },
+        { it: 'Cinque', en: 'Five', phon: 'CHEEN-kweh' },
+        { it: 'Sei', en: 'Six', phon: 'SEH-ee' },
+        { it: 'Sette', en: 'Seven', phon: 'SET-teh' },
+        { it: 'Otto', en: 'Eight', phon: 'OT-toh' },
+        { it: 'Nove', en: 'Nine', phon: 'NOH-veh' },
+        { it: 'Dieci', en: 'Ten', phon: 'DYEH-chee' },
+        { it: 'Venti', en: 'Twenty', phon: 'VEN-tee' },
+        { it: 'Cinquanta', en: 'Fifty', phon: 'cheen-KWAN-tah' },
+        { it: 'Cento', en: 'One hundred', phon: 'CHEN-toh' },
+        { it: 'Che ore sono?', en: 'What time is it?', phon: 'keh OH-reh SOH-noh' },
+        { it: 'Oggi', en: 'Today', phon: 'OD-jee' },
+        { it: 'Domani', en: 'Tomorrow', phon: 'doh-MAH-nee' },
+        { it: 'Ieri', en: 'Yesterday', phon: 'YEH-ree' },
+      ],
+    },
+    {
+      id: 'smalltalk',
+      name: 'Small Talk & Kindness',
+      icon: '💬',
+      blurb: 'The little phrases that turn a transaction into a moment.',
+      phrases: [
+        { it: 'Di dove sei?', en: 'Where are you from? (informal)', phon: 'dee DOH-veh SEH-ee' },
+        { it: 'Sono americano', en: "I'm American (m.)", phon: 'SOH-noh ah-meh-ree-KAH-noh' },
+        { it: 'Sono americana', en: "I'm American (f.)", phon: 'SOH-noh ah-meh-ree-KAH-nah' },
+        { it: 'Mi piace l’Italia', en: 'I like Italy', phon: 'mee PYAH-cheh lee-TAH-lyah' },
+        { it: 'È bellissimo qui', en: "It's beautiful here", phon: 'eh bel-LEES-see-moh kwee' },
+        { it: 'Che bello!', en: 'How lovely!', phon: 'keh BEL-loh' },
+        { it: 'Sei molto gentile', en: "You're very kind", phon: 'SEH-ee MOL-toh jen-TEE-leh' },
+        { it: 'Non c’è problema', en: 'No problem', phon: 'nohn cheh proh-BLEH-mah' },
+        { it: 'Buona giornata!', en: 'Have a good day!', phon: 'BWOH-nah jor-NAH-tah' },
+        { it: 'Buona fortuna!', en: 'Good luck!', phon: 'BWOH-nah for-TOO-nah' },
+        { it: 'Auguri!', en: 'Best wishes! / Congrats!', phon: 'ow-GOO-ree' },
+        { it: 'Salute!', en: 'Cheers! / Bless you!', phon: 'sah-LOO-teh' },
+      ],
+    },
+  ],
+};
+
+/*
+ * Pronunciation rules — Italian is wonderfully consistent. Learn these
+ * dozen patterns and you can read almost any word aloud correctly.
+ */
+const PRONUNCIATION_RULES = [
+  {
+    title: 'The five pure vowels',
+    rule: 'A E I O U are always pronounced the same way: ah, eh, ee, oh, oo.',
+    example: 'casa = KAH-zah, vino = VEE-noh',
+    say: 'casa',
+  },
+  {
+    title: 'C before E or I → "ch"',
+    rule: 'Soft "ch" sound, like in "church".',
+    example: 'cena = CHEH-nah, ciao = chow',
+    say: 'ciao',
+  },
+  {
+    title: 'C before A, O, U → "k"',
+    rule: 'Hard "k" sound, like in "cat".',
+    example: 'casa = KAH-zah, conto = KON-toh',
+    say: 'conto',
+  },
+  {
+    title: 'CH → always "k"',
+    rule: 'The H hardens the C back to a "k".',
+    example: 'chiesa = KYEH-zah, chianti = KYAN-tee',
+    say: 'chianti',
+  },
+  {
+    title: 'G before E or I → soft "j"',
+    rule: 'Like the "g" in "gentle".',
+    example: 'gelato = jeh-LAH-toh, giro = JEE-roh',
+    say: 'gelato',
+  },
+  {
+    title: 'GH → hard "g"',
+    rule: 'The H hardens the G, as in "spaghetti".',
+    example: 'spaghetti = spah-GHET-tee',
+    say: 'spaghetti',
+  },
+  {
+    title: 'GLI → "lyee"',
+    rule: 'A soft liquid sound; touch your tongue to the roof of your mouth.',
+    example: 'famiglia = fah-MEE-lyah, figlio = FEE-lyoh',
+    say: 'famiglia',
+  },
+  {
+    title: 'GN → "ny"',
+    rule: 'Like the "ny" in "canyon".',
+    example: 'gnocchi = NYOK-kee, lasagna = lah-ZAH-nyah',
+    say: 'gnocchi',
+  },
+  {
+    title: 'SC before E or I → "sh"',
+    rule: 'A soft "sh" sound, like in "ship".',
+    example: 'pesce = PEH-sheh, sciare = SHAH-reh',
+    say: 'pesce',
+  },
+  {
+    title: 'Double consonants are held',
+    rule: 'Linger on the doubled letter — it really changes the meaning!',
+    example: 'pizza = PEED-dzah, espresso = es-PRES-soh',
+    say: 'pizza',
+  },
+  {
+    title: 'The letter H is silent',
+    rule: 'H is never pronounced on its own; it only softens or hardens C/G.',
+    example: 'ho (I have) = oh, hotel = oh-TEL',
+    say: 'hotel',
+  },
+  {
+    title: 'Stress & accent marks',
+    rule: 'Most words stress the second-to-last syllable. An accent (à è ì ò ù) means stress the final syllable.',
+    example: 'caffè = kah-FEH, città = cheet-TAH',
+    say: 'caffè',
+  },
+];
+
+</script>
+  <script>
+/*
+ * app.js — Application logic for Italiano per Viaggiare.
+ * Vanilla JS, no dependencies. Loaded after data.js.
+ *
+ * Sections:
+ *   1. Data prep      — flatten phrases, assign stable ids
+ *   2. Storage        — progress saved to localStorage
+ *   3. Speech         — text-to-speech for Italian pronunciation
+ *   4. Router         — hash-based view switching
+ *   5. Views          — home, phrasebook, flashcards, quiz, pronunciation
+ *   6. Boot
+ */
+
+'use strict';
+
+/* ------------------------------------------------------------------ *
+ * 1. DATA PREP
+ * ------------------------------------------------------------------ */
+
+// Flatten every phrase into one list with a stable id (category + index).
+const ALL_PHRASES = [];
+PHRASE_DATA.categories.forEach((cat) => {
+  cat.phrases.forEach((p, i) => {
+    ALL_PHRASES.push({
+      id: `${cat.id}-${i}`,
+      categoryId: cat.id,
+      categoryName: cat.name,
+      categoryIcon: cat.icon,
+      ...p,
+    });
+  });
+});
+
+const phraseById = (id) => ALL_PHRASES.find((p) => p.id === id);
+
+/* ------------------------------------------------------------------ *
+ * 2. STORAGE — progress lives in localStorage so it survives reloads.
+ * ------------------------------------------------------------------ */
+
+const STORE_KEY = 'italiano_progress_v1';
+
+const defaultProgress = () => ({
+  learned: {},        // { phraseId: true }
+  quizBest: 0,        // best quiz score (%)
+  quizTaken: 0,       // number of quizzes completed
+  streak: 0,          // consecutive days opened
+  lastVisit: null,    // ISO date string (YYYY-MM-DD)
+});
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultProgress();
+    return Object.assign(defaultProgress(), JSON.parse(raw));
+  } catch (e) {
+    return defaultProgress();
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+  } catch (e) {
+    /* storage may be unavailable (private mode) — fail quietly */
+  }
+}
+
+let progress = loadProgress();
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+// Update the day-streak counter based on the last visit.
+function updateStreak() {
+  const today = todayStr();
+  if (progress.lastVisit === today) return; // already counted today
+
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (progress.lastVisit === yesterday) {
+    progress.streak += 1;
+  } else {
+    progress.streak = 1; // reset (first visit or a gap)
+  }
+  progress.lastVisit = today;
+  saveProgress();
+}
+
+const learnedCount = () => Object.keys(progress.learned).filter((k) => progress.learned[k]).length;
+
+function toggleLearned(id) {
+  if (progress.learned[id]) {
+    delete progress.learned[id];
+  } else {
+    progress.learned[id] = true;
+  }
+  saveProgress();
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. SPEECH — browser text-to-speech, tuned for Italian.
+ * ------------------------------------------------------------------ */
+
+const Speech = (() => {
+  const supported = 'speechSynthesis' in window;
+  let italianVoice = null;
+
+  function refreshVoice() {
+    if (!supported) return;
+    const voices = window.speechSynthesis.getVoices();
+    // Prefer a true it-IT voice; fall back to anything tagged Italian.
+    italianVoice =
+      voices.find((v) => v.lang === 'it-IT') ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('it')) ||
+      null;
+  }
+
+  if (supported) {
+    refreshVoice();
+    window.speechSynthesis.onvoiceschanged = refreshVoice;
+  }
+
+  function speak(text) {
+    if (!supported) {
+      flashToast('Audio isn’t supported in this browser — try Chrome, Edge, or Safari.');
+      return;
+    }
+    window.speechSynthesis.cancel(); // stop anything already playing
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'it-IT';
+    u.rate = 0.9; // a touch slower, easier to imitate
+    if (italianVoice) u.voice = italianVoice;
+    window.speechSynthesis.speak(u);
+  }
+
+  return { speak, supported };
+})();
+
+/* ------------------------------------------------------------------ *
+ * Small UI helpers
+ * ------------------------------------------------------------------ */
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const el = (tag, attrs = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') node.className = v;
+    else if (k === 'html') node.innerHTML = v;
+    else if (k.startsWith('on') && typeof v === 'function') {
+      node.addEventListener(k.slice(2).toLowerCase(), v);
+    } else if (v !== null && v !== undefined && v !== false) {
+      node.setAttribute(k, v);
+    }
+  }
+  kids.flat().forEach((kid) => {
+    if (kid === null || kid === undefined || kid === false) return;
+    node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+  });
+  return node;
+};
+
+let toastTimer = null;
+function flashToast(msg) {
+  let t = $('#toast');
+  if (!t) {
+    t = el('div', { id: 'toast', class: 'toast' });
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// A reusable "play audio" button for any Italian text.
+function speakButton(text, label = 'Listen') {
+  return el(
+    'button',
+    {
+      class: 'speak-btn',
+      'aria-label': `Listen to "${text}"`,
+      title: 'Hear it in Italian',
+      onClick: (e) => {
+        e.stopPropagation();
+        Speech.speak(text);
+        const b = e.currentTarget;
+        b.classList.add('playing');
+        setTimeout(() => b.classList.remove('playing'), 600);
+      },
+    },
+    el('span', { class: 'speak-icon', 'aria-hidden': 'true' }, '🔊'),
+    label ? el('span', { class: 'speak-label' }, label) : null
+  );
+}
+
+const shuffle = (arr) => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/* ------------------------------------------------------------------ *
+ * 4. ROUTER
+ * ------------------------------------------------------------------ */
+
+const ROUTES = {
+  home: { label: 'Home', icon: '🏠', render: renderHome },
+  phrasebook: { label: 'Phrasebook', icon: '📖', render: renderPhrasebook },
+  flashcards: { label: 'Flashcards', icon: '🃏', render: renderFlashcards },
+  quiz: { label: 'Quiz', icon: '🎯', render: renderQuiz },
+  pronounce: { label: 'Pronounce', icon: '🗣️', render: renderPronunciation },
+};
+
+function currentRoute() {
+  const hash = location.hash.replace('#', '');
+  return ROUTES[hash] ? hash : 'home';
+}
+
+function navigate(route) {
+  if (location.hash === `#${route}`) renderRoute();
+  else location.hash = `#${route}`;
+}
+
+function renderRoute() {
+  const route = currentRoute();
+  const main = $('#view');
+  main.innerHTML = '';
+  main.scrollTop = 0;
+  window.scrollTo(0, 0);
+  ROUTES[route].render(main);
+  // Update active state on both nav bars.
+  document.querySelectorAll('[data-route]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.route === route);
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ * 5a. VIEW — HOME / DASHBOARD
+ * ------------------------------------------------------------------ */
+
+function phraseOfTheDay() {
+  // Deterministic pick based on the date, so it's stable all day.
+  const seed = Number(todayStr().replace(/-/g, ''));
+  return ALL_PHRASES[seed % ALL_PHRASES.length];
+}
+
+function statCard(value, label, icon) {
+  return el('div', { class: 'stat' },
+    el('div', { class: 'stat-icon', 'aria-hidden': 'true' }, icon),
+    el('div', { class: 'stat-value' }, String(value)),
+    el('div', { class: 'stat-label' }, label)
+  );
+}
+
+function renderHome(root) {
+  const total = ALL_PHRASES.length;
+  const learned = learnedCount();
+  const pct = Math.round((learned / total) * 100);
+  const potd = phraseOfTheDay();
+
+  root.appendChild(
+    el('section', { class: 'hero' },
+      el('div', { class: 'hero-flag', 'aria-hidden': 'true' }, '🇮🇹'),
+      el('h1', { class: 'hero-title' }, 'Buongiorno!'),
+      el('p', { class: 'hero-sub' },
+        'Your pocket guide to speaking Italian on your trip. Tap ',
+        el('span', { class: 'inline-speak', 'aria-hidden': 'true' }, '🔊'),
+        ' anywhere to hear how a phrase really sounds.'
+      )
+    )
+  );
+
+  // Progress + stats
+  root.appendChild(
+    el('section', { class: 'card progress-card' },
+      el('div', { class: 'progress-head' },
+        el('h2', {}, 'Your progress'),
+        el('span', { class: 'progress-pct' }, `${pct}%`)
+      ),
+      el('div', { class: 'bar' }, el('div', { class: 'bar-fill', style: `width:${pct}%` })),
+      el('div', { class: 'stats' },
+        statCard(`${learned}/${total}`, 'Phrases learned', '✅'),
+        statCard(progress.streak || 0, progress.streak === 1 ? 'Day streak' : 'Day streak', '🔥'),
+        statCard(progress.quizBest ? `${progress.quizBest}%` : '—', 'Best quiz', '🎯')
+      )
+    )
+  );
+
+  // Phrase of the day
+  root.appendChild(
+    el('section', { class: 'card potd' },
+      el('div', { class: 'potd-tag' }, '✨ Phrase of the day'),
+      el('div', { class: 'potd-it' }, potd.it),
+      el('div', { class: 'potd-phon' }, potd.phon),
+      el('div', { class: 'potd-en' }, potd.en),
+      el('div', { class: 'potd-actions' },
+        speakButton(potd.it, 'Listen'),
+        el('span', { class: 'potd-cat' }, `${potd.categoryIcon} ${potd.categoryName}`)
+      )
+    )
+  );
+
+  // Quick links into each mode
+  const tiles = [
+    { route: 'phrasebook', icon: '📖', title: 'Phrasebook', text: `${total} travel phrases by situation` },
+    { route: 'flashcards', icon: '🃏', title: 'Flashcards', text: 'Flip & test your memory' },
+    { route: 'quiz', icon: '🎯', title: 'Quiz', text: 'Check what’s sticking' },
+    { route: 'pronounce', icon: '🗣️', title: 'Pronunciation', text: 'Read any word aloud' },
+  ];
+  root.appendChild(
+    el('section', { class: 'tiles' },
+      ...tiles.map((t) =>
+        el('button', { class: 'tile', onClick: () => navigate(t.route) },
+          el('span', { class: 'tile-icon', 'aria-hidden': 'true' }, t.icon),
+          el('span', { class: 'tile-title' }, t.title),
+          el('span', { class: 'tile-text' }, t.text)
+        )
+      )
+    )
+  );
+
+  root.appendChild(
+    el('section', { class: 'tip' },
+      el('strong', {}, '💡 Tip: '),
+      'Start with the ',
+      el('em', {}, 'Essentials'),
+      ' and ',
+      el('em', {}, 'Greetings'),
+      ' categories. Just "Buongiorno", "Grazie", and "Per favore" will already make locals smile.'
+    )
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * 5b. VIEW — PHRASEBOOK
+ * ------------------------------------------------------------------ */
+
+const phrasebookState = { search: '', category: 'all' };
+
+function renderPhrasebook(root) {
+  root.appendChild(el('h1', { class: 'view-title' }, '📖 Phrasebook'));
+  root.appendChild(
+    el('p', { class: 'view-intro' },
+      'Browse by situation, search for anything, and tap ',
+      el('span', { 'aria-hidden': 'true' }, '🔊'),
+      ' to hear it. Mark phrases as learned to track your progress.'
+    )
+  );
+
+  // Search box
+  const searchInput = el('input', {
+    type: 'search',
+    class: 'search',
+    placeholder: 'Search English or Italian…',
+    value: phrasebookState.search,
+    'aria-label': 'Search phrases',
+  });
+  searchInput.addEventListener('input', () => {
+    phrasebookState.search = searchInput.value;
+    drawList();
+  });
+  root.appendChild(el('div', { class: 'search-wrap' }, searchInput));
+
+  // Category chips
+  const chipRow = el('div', { class: 'chips' });
+  const chip = (id, label) =>
+    el('button', {
+      class: 'chip' + (phrasebookState.category === id ? ' active' : ''),
+      onClick: (e) => {
+        phrasebookState.category = id;
+        chipRow.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        drawList();
+      },
+    }, label);
+  chipRow.appendChild(chip('all', '🌍 All'));
+  PHRASE_DATA.categories.forEach((c) => chipRow.appendChild(chip(c.id, `${c.icon} ${c.name}`)));
+  root.appendChild(chipRow);
+
+  const listWrap = el('div', { class: 'phrase-list' });
+  root.appendChild(listWrap);
+
+  function drawList() {
+    const q = phrasebookState.search.trim().toLowerCase();
+    let items = ALL_PHRASES;
+    if (phrasebookState.category !== 'all') {
+      items = items.filter((p) => p.categoryId === phrasebookState.category);
+    }
+    if (q) {
+      items = items.filter(
+        (p) =>
+          p.it.toLowerCase().includes(q) ||
+          p.en.toLowerCase().includes(q) ||
+          p.phon.toLowerCase().includes(q)
+      );
+    }
+
+    listWrap.innerHTML = '';
+
+    if (!items.length) {
+      listWrap.appendChild(el('div', { class: 'empty' }, '🔍 No phrases match — try another word.'));
+      return;
+    }
+
+    // Group by category for a clean, scannable layout.
+    const groups = {};
+    items.forEach((p) => (groups[p.categoryId] = groups[p.categoryId] || []).push(p));
+
+    PHRASE_DATA.categories.forEach((cat) => {
+      const group = groups[cat.id];
+      if (!group) return;
+      listWrap.appendChild(el('h2', { class: 'group-head' }, `${cat.icon} ${cat.name}`));
+      group.forEach((p) => listWrap.appendChild(phraseRow(p)));
+    });
+  }
+
+  function phraseRow(p) {
+    const isLearned = !!progress.learned[p.id];
+    const row = el('div', { class: 'phrase' + (isLearned ? ' learned' : '') },
+      el('div', { class: 'phrase-main' },
+        el('div', { class: 'phrase-it' }, p.it),
+        el('div', { class: 'phrase-phon' }, p.phon),
+        el('div', { class: 'phrase-en' }, p.en)
+      ),
+      el('div', { class: 'phrase-actions' },
+        speakButton(p.it, ''),
+        el('button', {
+          class: 'learn-btn' + (isLearned ? ' on' : ''),
+          title: isLearned ? 'Learned — tap to unmark' : 'Mark as learned',
+          'aria-label': isLearned ? 'Mark as not learned' : 'Mark as learned',
+          onClick: (e) => {
+            toggleLearned(p.id);
+            const on = !!progress.learned[p.id];
+            row.classList.toggle('learned', on);
+            e.currentTarget.classList.toggle('on', on);
+            e.currentTarget.title = on ? 'Learned — tap to unmark' : 'Mark as learned';
+          },
+        }, isLearned ? '✓ Learned' : 'Learn')
+      )
+    );
+    return row;
+  }
+
+  drawList();
+}
+
+/* ------------------------------------------------------------------ *
+ * 5c. VIEW — FLASHCARDS
+ * ------------------------------------------------------------------ */
+
+const flashState = { category: 'all', deck: [], index: 0, flipped: false, known: 0 };
+
+function buildDeck() {
+  let pool = ALL_PHRASES;
+  if (flashState.category !== 'all') {
+    pool = pool.filter((p) => p.categoryId === flashState.category);
+  }
+  flashState.deck = shuffle(pool);
+  flashState.index = 0;
+  flashState.flipped = false;
+  flashState.known = 0;
+}
+
+function renderFlashcards(root) {
+  root.appendChild(el('h1', { class: 'view-title' }, '🃏 Flashcards'));
+
+  // Category selector
+  const select = el('select', { class: 'select', 'aria-label': 'Choose a category' },
+    el('option', { value: 'all' }, '🌍 All categories'),
+    ...PHRASE_DATA.categories.map((c) => el('option', { value: c.id }, `${c.icon} ${c.name}`))
+  );
+  select.value = flashState.category;
+  select.addEventListener('change', () => {
+    flashState.category = select.value;
+    buildDeck();
+    draw();
+  });
+
+  root.appendChild(el('div', { class: 'flash-controls' },
+    el('label', { class: 'select-label' }, 'Deck:'), select
+  ));
+
+  const stage = el('div', { class: 'flash-stage' });
+  root.appendChild(stage);
+
+  if (!flashState.deck.length) buildDeck();
+
+  function draw() {
+    stage.innerHTML = '';
+
+    if (flashState.index >= flashState.deck.length) {
+      stage.appendChild(
+        el('div', { class: 'flash-done card' },
+          el('div', { class: 'flash-done-icon' }, '🎉'),
+          el('h2', {}, 'Deck complete!'),
+          el('p', {}, `You felt confident on ${flashState.known} of ${flashState.deck.length} cards.`),
+          el('button', { class: 'btn primary', onClick: () => { buildDeck(); draw(); } }, '🔁 Shuffle & go again')
+        )
+      );
+      return;
+    }
+
+    const card = flashState.deck[flashState.index];
+    const progressText = `Card ${flashState.index + 1} of ${flashState.deck.length}`;
+
+    stage.appendChild(el('div', { class: 'flash-progress' }, progressText));
+
+    const cardEl = el('div', {
+      class: 'flashcard' + (flashState.flipped ? ' flipped' : ''),
+      role: 'button',
+      tabindex: '0',
+      'aria-label': 'Flashcard, click to flip',
+      onClick: () => { flashState.flipped = !flashState.flipped; cardEl.classList.toggle('flipped'); },
+      onKeydown: (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          flashState.flipped = !flashState.flipped;
+          cardEl.classList.toggle('flipped');
+        }
+      },
+    },
+      el('div', { class: 'flash-inner' },
+        // Front: Italian
+        el('div', { class: 'flash-face flash-front' },
+          el('div', { class: 'flash-cat' }, `${card.categoryIcon} ${card.categoryName}`),
+          el('div', { class: 'flash-it' }, card.it),
+          speakButton(card.it, 'Listen'),
+          el('div', { class: 'flash-hint' }, 'Tap to reveal meaning')
+        ),
+        // Back: English + phonetics
+        el('div', { class: 'flash-face flash-back' },
+          el('div', { class: 'flash-en' }, card.en),
+          el('div', { class: 'flash-phon' }, card.phon),
+          speakButton(card.it, 'Listen again'),
+          el('div', { class: 'flash-hint' }, 'How did you do?')
+        )
+      )
+    );
+    stage.appendChild(cardEl);
+
+    function advance(wasKnown) {
+      if (wasKnown) {
+        flashState.known += 1;
+        progress.learned[card.id] = true; // confident cards count as learned
+        saveProgress();
+      }
+      flashState.index += 1;
+      flashState.flipped = false;
+      draw();
+    }
+
+    stage.appendChild(
+      el('div', { class: 'flash-buttons' },
+        el('button', { class: 'btn ghost', onClick: () => advance(false) }, '↻ Review again'),
+        el('button', { class: 'btn primary', onClick: () => advance(true) }, '✓ Got it')
+      )
+    );
+  }
+
+  draw();
+}
+
+/* ------------------------------------------------------------------ *
+ * 5d. VIEW — QUIZ
+ * ------------------------------------------------------------------ */
+
+const quizState = { questions: [], index: 0, score: 0, answered: false };
+
+function buildQuiz(num = 10) {
+  const pool = shuffle(ALL_PHRASES);
+  const picks = pool.slice(0, Math.min(num, pool.length));
+  quizState.questions = picks.map((p) => {
+    // Randomly ask IT→EN or EN→IT.
+    const dir = Math.random() < 0.5 ? 'it2en' : 'en2it';
+    const promptText = dir === 'it2en' ? p.it : p.en;
+    const correct = dir === 'it2en' ? p.en : p.it;
+    const answerField = dir === 'it2en' ? 'en' : 'it';
+
+    // Three distractors from other phrases.
+    const distractors = shuffle(ALL_PHRASES.filter((x) => x.id !== p.id))
+      .slice(0, 3)
+      .map((x) => x[answerField]);
+
+    return {
+      phrase: p,
+      dir,
+      promptText,
+      correct,
+      options: shuffle([correct, ...distractors]),
+      speakText: dir === 'it2en' ? p.it : null, // can hear the Italian prompt
+    };
+  });
+  quizState.index = 0;
+  quizState.score = 0;
+  quizState.answered = false;
+}
+
+function renderQuiz(root) {
+  root.appendChild(el('h1', { class: 'view-title' }, '🎯 Quiz'));
+
+  if (!quizState.questions.length) {
+    // Intro screen
+    root.appendChild(
+      el('div', { class: 'card quiz-intro' },
+        el('p', {}, 'Ten quick questions, mixing Italian → English and English → Italian. Some let you listen first.'),
+        progress.quizBest
+          ? el('p', { class: 'quiz-best' }, `🏆 Your best score: ${progress.quizBest}%`)
+          : null,
+        el('button', { class: 'btn primary big', onClick: () => { buildQuiz(); renderRoute(); } }, '▶ Start quiz')
+      )
+    );
+    return;
+  }
+
+  // Finished?
+  if (quizState.index >= quizState.questions.length) {
+    const total = quizState.questions.length;
+    const pct = Math.round((quizState.score / total) * 100);
+
+    // Record stats.
+    progress.quizTaken += 1;
+    if (pct > progress.quizBest) progress.quizBest = pct;
+    saveProgress();
+
+    let msg = 'Keep practicing — you’re getting there!';
+    if (pct === 100) msg = 'Perfetto! Flawless. 🇮🇹';
+    else if (pct >= 80) msg = 'Bravissimo! You’re nearly fluent for the trip.';
+    else if (pct >= 50) msg = 'Bene! Solid progress.';
+
+    root.appendChild(
+      el('div', { class: 'card quiz-result' },
+        el('div', { class: 'quiz-score-ring', style: `--pct:${pct}` },
+          el('div', { class: 'quiz-score-num' }, `${pct}%`)
+        ),
+        el('h2', {}, `${quizState.score} / ${total} correct`),
+        el('p', {}, msg),
+        el('div', { class: 'quiz-result-actions' },
+          el('button', { class: 'btn primary', onClick: () => { buildQuiz(); renderRoute(); } }, '🔁 New quiz'),
+          el('button', { class: 'btn ghost', onClick: () => { quizState.questions = []; navigate('home'); } }, '🏠 Home')
+        )
+      )
+    );
+    return;
+  }
+
+  // Active question
+  const q = quizState.questions[quizState.index];
+  const total = quizState.questions.length;
+
+  root.appendChild(
+    el('div', { class: 'quiz-topbar' },
+      el('span', {}, `Question ${quizState.index + 1} / ${total}`),
+      el('span', {}, `Score: ${quizState.score}`)
+    )
+  );
+  root.appendChild(
+    el('div', { class: 'bar quiz-bar' },
+      el('div', { class: 'bar-fill', style: `width:${(quizState.index / total) * 100}%` })
+    )
+  );
+
+  const directionLabel = q.dir === 'it2en'
+    ? 'What does this mean in English?'
+    : 'How do you say this in Italian?';
+
+  const card = el('div', { class: 'card quiz-card' },
+    el('div', { class: 'quiz-direction' }, directionLabel),
+    el('div', { class: 'quiz-prompt' },
+      el('span', {}, q.promptText),
+      q.speakText ? speakButton(q.speakText, '') : null
+    )
+  );
+
+  const optionsWrap = el('div', { class: 'quiz-options' });
+  q.options.forEach((opt) => {
+    const btn = el('button', {
+      class: 'quiz-option',
+      onClick: () => {
+        if (quizState.answered) return;
+        quizState.answered = true;
+        const correct = opt === q.correct;
+        if (correct) quizState.score += 1;
+
+        // Reveal correctness on all buttons.
+        optionsWrap.querySelectorAll('.quiz-option').forEach((b) => {
+          b.classList.add('locked');
+          if (b.textContent === q.correct) b.classList.add('correct');
+        });
+        if (!correct) btn.classList.add('wrong');
+
+        // If it was an Italian answer, play it so they learn the sound.
+        if (q.dir === 'en2it') Speech.speak(q.correct);
+
+        nextBtn.classList.add('show');
+      },
+    }, opt);
+    optionsWrap.appendChild(btn);
+  });
+  card.appendChild(optionsWrap);
+
+  const nextBtn = el('button', {
+    class: 'btn primary quiz-next',
+    onClick: () => { quizState.index += 1; quizState.answered = false; renderRoute(); },
+  }, quizState.index + 1 === total ? 'See results →' : 'Next →');
+  card.appendChild(nextBtn);
+
+  root.appendChild(card);
+}
+
+/* ------------------------------------------------------------------ *
+ * 5e. VIEW — PRONUNCIATION GUIDE
+ * ------------------------------------------------------------------ */
+
+function renderPronunciation(root) {
+  root.appendChild(el('h1', { class: 'view-title' }, '🗣️ Pronunciation Guide'));
+  root.appendChild(
+    el('p', { class: 'view-intro' },
+      'Italian is spelled the way it sounds. Master these dozen patterns and you can read ',
+      el('em', {}, 'any'),
+      ' Italian word aloud — menus, signs, names. Tap the example to hear it.'
+    )
+  );
+
+  const grid = el('div', { class: 'rules' });
+  PRONUNCIATION_RULES.forEach((r) => {
+    grid.appendChild(
+      el('div', { class: 'rule card' },
+        el('h3', { class: 'rule-title' }, r.title),
+        el('p', { class: 'rule-text' }, r.rule),
+        el('div', { class: 'rule-example' },
+          el('span', { class: 'rule-eg-text' }, r.example),
+          speakButton(r.say, '')
+        )
+      )
+    );
+  });
+  root.appendChild(grid);
+
+  root.appendChild(
+    el('section', { class: 'tip' },
+      el('strong', {}, '🎤 Practice out loud: '),
+      'Listening is half of it — copy each sound back. Italians speak with their whole face, so don’t be shy!'
+    )
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * 6. BOOT
+ * ------------------------------------------------------------------ */
+
+function buildNav() {
+  const make = (container, withText) => {
+    Object.entries(ROUTES).forEach(([route, cfg]) => {
+      container.appendChild(
+        el('button', {
+          class: 'nav-btn',
+          'data-route': route,
+          onClick: () => navigate(route),
+        },
+          el('span', { class: 'nav-icon', 'aria-hidden': 'true' }, cfg.icon),
+          withText ? el('span', { class: 'nav-label' }, cfg.label) : null
+        )
+      );
+    });
+  };
+  make($('#top-nav'), true);
+  make($('#bottom-nav'), true);
+}
+
+function boot() {
+  updateStreak();
+  buildNav();
+  window.addEventListener('hashchange', renderRoute);
+  renderRoute();
+
+  if (!Speech.supported) {
+    setTimeout(() => flashToast('Heads up: this browser has no speech support, so audio is off.'), 800);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+
+</script>
+</body>
+</html>
