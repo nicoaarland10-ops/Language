@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tradingview": {
+      "command": "node",
+      "args": ["mcp/tradingview-mcp/build/index.js"],
+      "env": {
+        "PORT": "3000"
+      }
+    }
+  }
+}

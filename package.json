@@ -1,0 +1,12 @@
+{
+  "name": "language-app",
+  "version": "1.0.0",
+  "description": "Language learning application with TradingView MCP integration",
+  "scripts": {
+    "setup-mcp": "bash scripts/setup-tradingview-mcp.sh",
+    "start-tradingview": "echo 'Please start TradingView with: --remote-debugging-port=9222'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
